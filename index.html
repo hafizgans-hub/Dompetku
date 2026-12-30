@@ -44,6 +44,30 @@ main{max-width:620px;margin:auto;padding:22px 0 36px}
   box-shadow:0 12px 35px #5145b344;
   animation:fadeUp .6s ease both;
 }
+.welcome{
+  margin:22px 0 16px;
+  animation:fadeUp .5s ease both;
+}
+.welcome h2{
+  font-size:21px;
+  margin-top:5px;
+  letter-spacing:-.5px;
+}
+.balance{
+  position:relative;
+  overflow:hidden;
+}
+.balance::before{
+  content:"";
+  position:absolute;
+  width:180px;
+  height:180px;
+  right:-65px;
+  top:-85px;
+  border-radius:50%;
+  background:#ffffff18;
+  pointer-events:none;
+}
 .muted{color:var(--muted);font-size:13px}
 .balance .muted{color:#e4e6ff}
 .amount{font-size:32px;font-weight:850;margin:8px 0 20px;letter-spacing:-1px}
@@ -63,6 +87,15 @@ h2{font-size:18px;margin:0}
   background:var(--panel);padding:18px;
   border:1px solid var(--line);border-radius:21px;
   box-shadow:0 8px 24px #0002;
+}
+.form{
+  background:linear-gradient(145deg,#211e3d,#19192e);
+  border:1px solid #514777;
+  box-shadow:0 12px 30px #0003;
+}
+.form label{
+  font-weight:650;
+  letter-spacing:.3px;
 }
 .toggle{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}
 .toggle button,.filter button{
@@ -92,6 +125,16 @@ input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #a78bfa25}
   background:linear-gradient(100deg,#43dba5,#62aaff,#aa82ff);
   color:#101526;font-weight:850;font-size:15px;
   transition:transform .2s,filter .2s;
+}
+.add{
+  min-height:54px;
+  border-radius:16px;
+  letter-spacing:.4px;
+  box-shadow:0 8px 22px #6d8cff35;
+  cursor:pointer;
+}
+.add:hover{
+  filter:brightness(1.12);
 }
 .add:active{transform:scale(.97);filter:brightness(1.15)}
 .charts{display:grid;gap:13px}
@@ -140,6 +183,17 @@ input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #a78bfa25}
   background:var(--panel);border:1px solid var(--line);
   padding:13px;border-radius:15px;
 }
+.item{
+  border-radius:18px;
+  padding:16px;
+  background:linear-gradient(145deg,#24213f,#19192e);
+  border:1px solid #393657;
+  transition:transform .2s,border .2s;
+}
+.item:active{
+  transform:scale(.98);
+  border-color:#8b78dc;
+}
 .left{display:flex;gap:11px;align-items:center;min-width:0}
 .ico{
   width:38px;height:38px;display:grid;place-items:center;
@@ -166,6 +220,37 @@ th{color:var(--muted);font-weight:650}
 td:last-child,th:last-child{text-align:right}
 .table-amount{text-align:right!important;white-space:nowrap;font-weight:700}
 .table-delete{font-size:17px;padding:2px 8px}
+.bottom-nav{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  display:flex;
+  justify-content:space-around;
+  padding:12px 8px calc(12px + env(safe-area-inset-bottom));
+  background:#19172df2;
+  border-top:1px solid #393657;
+  backdrop-filter:blur(16px);
+  z-index:100;
+}
+.bottom-nav a{
+  color:#a6a8c3;
+  text-decoration:none;
+  font-size:12px;
+  text-align:center;
+  font-weight:650;
+}
+.bottom-nav a span{
+  display:block;
+  font-size:21px;
+  margin-bottom:4px;
+}
+.bottom-nav a.active{
+  color:#65e8b4;
+}
+body{
+  padding-bottom:90px;
+}
 footer{text-align:center;color:#8586a5;font-size:11px;margin-top:25px}
 @keyframes fadeUp{
   from{opacity:0;transform:translateY(12px)}
@@ -185,9 +270,31 @@ footer{text-align:center;color:#8586a5;font-size:11px;margin-top:25px}
 }
 </style></head>
 <body><main>
-<header class="top"><div class="brand">◈ <span>Dompetku</span></div><div class="pill">● Mode offline</div></header>
-<div class="balance"><div class="muted">TOTAL SALDO</div><div class="amount" id="balance">Rp0</div>
-<div class="stats"><div class="stat"><div class="muted">↗ Pemasukan</div><strong class="income" id="income">Rp0</strong></div><div class="stat"><div class="muted">↘ Pengeluaran</div><strong class="expense" id="expense">Rp0</strong></div></div></div>
+
+<header class="top">
+  <div class="brand">◈ <span>Dompetku</span></div>
+  <div class="pill">● Mode offline</div>
+</header>
+
+<div class="welcome">
+  <div class="muted">Selamat datang 👋</div>
+  <h2>Ringkasan Keuangan</h2>
+</div>
+
+<div class="balance">
+  <div class="muted">TOTAL SALDO</div>
+  <div class="amount" id="balance">Rp0</div>
+  <div class="stats">
+    <div class="stat">
+      <div class="muted">↗ Pemasukan</div>
+      <strong class="income" id="income">Rp0</strong>
+    </div>
+    <div class="stat">
+      <div class="muted">↘ Pengeluaran</div>
+      <strong class="expense" id="expense">Rp0</strong>
+    </div>
+  </div>
+</div>
 <section><div class="sectionhead"><h2>Tambah transaksi</h2></div><div class="form">
 <div class="toggle"><button class="active" data-type="expense" type="button">Pengeluaran</button><button data-type="income" type="button">Pemasukan</button></div>
 <label for="desc">Keterangan</label><input id="desc" maxlength="60" placeholder="Contoh: makan siang">
@@ -197,6 +304,20 @@ footer{text-align:center;color:#8586a5;font-size:11px;margin-top:25px}
 <section><div class="sectionhead"><h2>Grafik keuangan</h2></div><div class="charts"><div class="chartcard"><div class="charttitle">Pengeluaran berdasarkan kategori</div><div id="pieChart" class="piewrap"></div></div><div class="chartcard"><div class="charttitle">Pengeluaran per bulan</div><div id="barChart"></div></div></div></section>
 <section><div class="sectionhead"><h2>Riwayat transaksi</h2><div class="filter"><button class="active" data-filter="all">Semua</button><button data-filter="income">Masuk</button><button data-filter="expense">Keluar</button></div></div><div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Keterangan</th><th>Kategori</th><th>Jenis</th><th>Jumlah</th><th></th></tr></thead><tbody id="list"></tbody></table></div></section>
 <footer>Data tersimpan di perangkat ini saja. Jangan hapus data browser jika ingin menyimpannya.</footer>
+<nav class="bottom-nav">
+  <a href="#" class="active">
+    <span>⌂</span>Home
+  </a>
+  <a href="#pieChart">
+    <span>◔</span>Stats
+  </a>
+  <a href="#list">
+    <span>▤</span>History
+  </a>
+  <a href="#add">
+    <span>＋</span>Add
+  </a>
+</nav>
 </main>
 <script>
 const KEY='dompetku-transactions-v1';let transactions=[];let type='expense',filter='all';
@@ -225,5 +346,12 @@ function render(){const inc=transactions.filter(x=>x.type==='income').reduce((s,
 drawCharts();const shown=transactions.filter(x=>filter==='all'||x.type===filter),list=document.getElementById('list');list.innerHTML='';if(!shown.length){list.innerHTML='<tr><td colspan="6" class="empty">Belum ada transaksi. Tambahkan transaksi pertamamu di atas.</td></tr>';return}
 shown.forEach(x=>{const tr=document.createElement('tr');const date=document.createElement('td');date.textContent=new Date(x.date).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'});const desc=document.createElement('td');desc.textContent=x.desc;const cat=document.createElement('td');cat.textContent=x.category||'Lainnya';const kind=document.createElement('td');kind.textContent=x.type==='income'?'Pemasukan':'Pengeluaran';kind.className=x.type;const amount=document.createElement('td');amount.className='table-amount '+x.type;amount.textContent=(x.type==='income'?'+ ':'− ')+rupiah(x.amount);const action=document.createElement('td');const del=document.createElement('button');del.className='table-delete';del.textContent='×';del.title='Hapus transaksi';del.addEventListener('click',()=>{if(confirm('Hapus transaksi ini?')){transactions=transactions.filter(t=>t.id!==x.id);save();render()}});action.append(del);tr.append(date,desc,cat,kind,amount,action);list.append(tr)})}
 render();
+document.querySelectorAll('.bottom-nav a').forEach(link=>{
+  link.addEventListener('click',()=>{
+    document.querySelectorAll('.bottom-nav a').forEach(a=>a.classList.remove('active'));
+    link.classList.add('active');
+  });
+});
+
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>
