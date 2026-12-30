@@ -315,9 +315,9 @@ footer{text-align:center;color:#8586a5;font-size:11px;margin-top:25px}
   <a href="#list">
     <span>▤</span>History
   </a>
-  <a href="#add">
-    <span>＋</span>Add
-  </a>
+  <a href="#" onclick="document.querySelector('.form').scrollIntoView({behavior:'smooth'}); return false;">
+  <span>＋</span>Add
+</a>
   </nav>
 <script>
 const KEY='dompetku-transactions-v1';let transactions=[];let type='expense',filter='all';
