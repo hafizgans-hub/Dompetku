@@ -220,6 +220,15 @@ th{color:var(--muted);font-weight:650}
 td:last-child,th:last-child{text-align:right}
 .table-amount{text-align:right!important;white-space:nowrap;font-weight:700}
 .table-delete{font-size:17px;padding:2px 8px}
+
+footer{text-align:center;color:#8586a5;font-size:11px;margin-top:25px}
+/* Bottom navigation */
+body{
+  padding-bottom:100px;
+}/* Bottom navigation */
+body{
+  padding-bottom:100px;
+}
 .bottom-nav{
   position:fixed;
   bottom:0;
@@ -227,61 +236,30 @@ td:last-child,th:last-child{text-align:right}
   right:0;
   display:flex;
   justify-content:space-around;
+  align-items:center;
   padding:12px 8px calc(12px + env(safe-area-inset-bottom));
   background:#19172df2;
   border-top:1px solid #393657;
   backdrop-filter:blur(16px);
-  z-index:100;
+  z-index:9999;
 }
 .bottom-nav a{
+  flex:1;
   color:#a6a8c3;
   text-decoration:none;
   font-size:12px;
   text-align:center;
   font-weight:650;
 }
+
 .bottom-nav a span{
   display:block;
   font-size:21px;
   margin-bottom:4px;
 }
+
 .bottom-nav a.active{
   color:#65e8b4;
-}
-body{
-  padding-bottom:90px;
-}
-footer{text-align:center;color:#8586a5;font-size:11px;margin-top:25px}
-/* Bottom navigation */
-body{
-  padding-bottom:100px;
-}
-
-.bottom-nav{
-  position:fixed;
-  bottom:0;
-  left:0;
-  width:100%;
-  padding:12px 15px calc(12px + env(safe-area-inset-bottom));
-  display:flex;
-  justify-content:space-around;
-  background:#1b1b32;
-  border-top:1px solid #343452;
-  z-index:9999;
-}
-
-.bottom-nav a{
-  color:#a6a8c3;
-  text-decoration:none;
-  font-size:12px;
-  font-weight:700;
-  text-align:center;
-}
-
-.bottom-nav span{
-  display:block;
-  font-size:21px;
-  margin-bottom:3px;
 }
 @keyframes fadeUp{
   from{opacity:0;transform:translateY(12px)}
