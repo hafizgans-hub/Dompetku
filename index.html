@@ -304,7 +304,8 @@ footer{text-align:center;color:#8586a5;font-size:11px;margin-top:25px}
 <section><div class="sectionhead"><h2>Grafik keuangan</h2></div><div class="charts"><div class="chartcard"><div class="charttitle">Pengeluaran berdasarkan kategori</div><div id="pieChart" class="piewrap"></div></div><div class="chartcard"><div class="charttitle">Pengeluaran per bulan</div><div id="barChart"></div></div></div></section>
 <section><div class="sectionhead"><h2>Riwayat transaksi</h2><div class="filter"><button class="active" data-filter="all">Semua</button><button data-filter="income">Masuk</button><button data-filter="expense">Keluar</button></div></div><div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Keterangan</th><th>Kategori</th><th>Jenis</th><th>Jumlah</th><th></th></tr></thead><tbody id="list"></tbody></table></div></section>
 <footer>Data tersimpan di perangkat ini saja. Jangan hapus data browser jika ingin menyimpannya.</footer>
-<nav class="bottom-nav">
+</main>
+  <nav class="bottom-nav">
   <a href="#" class="active">
     <span>⌂</span>Home
   </a>
@@ -317,8 +318,7 @@ footer{text-align:center;color:#8586a5;font-size:11px;margin-top:25px}
   <a href="#add">
     <span>＋</span>Add
   </a>
-</nav>
-</main>
+  </nav>
 <script>
 const KEY='dompetku-transactions-v1';let transactions=[];let type='expense',filter='all';
 try{transactions=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(transactions))transactions=[]}catch(e){transactions=[]}
