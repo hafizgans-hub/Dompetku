@@ -349,9 +349,9 @@ body{
     <span>▤</span>History
   </a>
 
-  <a href="#add-section">
-    <span>＋</span>Add
-  </a>
+  <a href="#add-section" onclick="document.getElementById('add-section').scrollIntoView({behavior:'smooth'}); return false;">
+  <span>＋</span>Add
+</a>
 </nav>
 <script>
 const KEY='dompetku-transactions-v1';let transactions=[];let type='expense',filter='all';
