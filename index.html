@@ -380,10 +380,27 @@ function render(){const inc=transactions.filter(x=>x.type==='income').reduce((s,
 drawCharts();const shown=transactions.filter(x=>filter==='all'||x.type===filter),list=document.getElementById('list');list.innerHTML='';if(!shown.length){list.innerHTML='<tr><td colspan="6" class="empty">Belum ada transaksi. Tambahkan transaksi pertamamu di atas.</td></tr>';return}
 shown.forEach(x=>{const tr=document.createElement('tr');const date=document.createElement('td');date.textContent=new Date(x.date).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'});const desc=document.createElement('td');desc.textContent=x.desc;const cat=document.createElement('td');cat.textContent=x.category||'Lainnya';const kind=document.createElement('td');kind.textContent=x.type==='income'?'Pemasukan':'Pengeluaran';kind.className=x.type;const amount=document.createElement('td');amount.className='table-amount '+x.type;amount.textContent=(x.type==='income'?'+ ':'− ')+rupiah(x.amount);const action=document.createElement('td');const del=document.createElement('button');del.className='table-delete';del.textContent='×';del.title='Hapus transaksi';del.addEventListener('click',()=>{if(confirm('Hapus transaksi ini?')){transactions=transactions.filter(t=>t.id!==x.id);save();render()}});action.append(del);tr.append(date,desc,cat,kind,amount,action);list.append(tr)})}
 render();
+
 document.querySelectorAll('.bottom-nav a').forEach(link=>{
-  link.addEventListener('click',()=>{
-    document.querySelectorAll('.bottom-nav a').forEach(a=>a.classList.remove('active'));
-    link.classList.add('active');
+  link.addEventListener('click', function(e){
+    const target = this.getAttribute('href');
+
+    if(target && target !== '#'){
+      const section = document.querySelector(target);
+
+      if(section){
+        e.preventDefault();
+        section.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    }
+
+    document.querySelectorAll('.bottom-nav a')
+      .forEach(a=>a.classList.remove('active'));
+
+    this.classList.add('active');
   });
 });
 
