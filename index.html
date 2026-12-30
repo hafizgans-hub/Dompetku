@@ -349,7 +349,7 @@ body{
     <span>▤</span>History
   </a>
 
-  <a href="#add-section" onclick="document.getElementById('add-section').scrollIntoView({behavior:'smooth'}); return false;">
+  <a href="#add-section" onclick="event.preventDefault(); document.getElementById('add-section').scrollIntoView({behavior:'smooth', block:'start'});">
   <span>＋</span>Add
 </a>
 </nav>
