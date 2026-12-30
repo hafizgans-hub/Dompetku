@@ -340,16 +340,19 @@ body{
   <a href="#" class="active">
     <span>⌂</span>Home
   </a>
+
   <a href="#pieChart">
     <span>◔</span>Stats
   </a>
-  <a href="#list">
+
+  <a href="#history">
     <span>▤</span>History
   </a>
+
   <a href="#add-section">
     <span>＋</span>Add
   </a>
-  </nav>
+</nav>
 <script>
 const KEY='dompetku-transactions-v1';let transactions=[];let type='expense',filter='all';
 try{transactions=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(transactions))transactions=[]}catch(e){transactions=[]}
